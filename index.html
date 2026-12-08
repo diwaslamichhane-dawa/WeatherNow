@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeatherNow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sky="clear">
+  <div class="app">
+    <header class="top">
+      <div class="brand">WeatherNow</div>
+
+      <form id="search" class="search" autocomplete="off" role="search">
+        <input id="q" type="search" placeholder="Search a city…" aria-label="Search for a city"
+               aria-autocomplete="list" aria-controls="suggest">
+        <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+      </form>
+
+      <button id="locate" class="icon-btn" type="button" title="Use my location" aria-label="Use my location">
+        <img src="icons/locate.svg" width="20" height="20" alt="">
+      </button>
+
+      <div class="units" role="group" aria-label="Units">
+        <button type="button" data-unit="c">°C</button>
+        <button type="button" data-unit="f">°F</button>
+      </div>
+    </header>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <main id="main" class="loading">
+      <section class="card now">
+        <h1 id="place">Loading…</h1>
+        <p id="updated" class="muted"></p>
+        <div class="now-body">
+          <div id="now-icon" class="now-icon"></div>
+          <div>
+            <div class="now-temp"><span id="temp">--</span><span id="deg" class="deg">°C</span></div>
+            <p id="desc" class="desc"></p>
+            <p id="hilo" class="muted"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="stats" class="stats" aria-label="Current conditions"></section>
+
+      <section class="card hourly-card">
+        <h2 id="hourly-title">Next 24 hours</h2>
+        <div id="hourly" class="hourly"></div>
+      </section>
+
+      <section class="card daily-card">
+        <h2>7-day forecast</h2>
+        <ul id="daily" class="daily"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · free, no API key
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
